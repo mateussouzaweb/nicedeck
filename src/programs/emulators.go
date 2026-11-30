@@ -359,6 +359,61 @@ func Gopher64() *packaging.Program {
 	}
 }
 
+// Installer for Lichii
+func Lichii() *packaging.Program {
+	return &packaging.Program{
+		ID:          "lichii",
+		Name:        "Lichii",
+		Description: "Emulator for Nintendo Switch 2",
+		Category:    "Emulators",
+		Tags:        []string{"Emulator"},
+		Flags:       []string{},
+		Folders:     []string{"$EMULATORS", "$STATE/Lichii", "$ROMS/SWITCH2", "$BIOS/SWITCH2"},
+		Website:     "https://github.com/zortos293/Lichii",
+		IconURL:     assets.Icon("19ab4cf7060febe48a1f4f8cc0c3add2.png"),
+		LogoURL:     assets.Logo("b89e0e4cab020f542fbd0d270bb32cfa.png"),
+		CoverURL:    assets.Cover("b876e66dceb26e6df5ad3013e6be7836.png"),
+		BannerURL:   assets.Banner("e2ae3b37c1a42aec154b604e009a56f6.png"),
+		HeroURL:     assets.Hero("0130b637d8377505bebd3ab1da33089a.png"),
+		Package: packaging.Best(&linux.AppImage{
+			AppID:     "lichii",
+			Launcher:  "$EMULATORS/Lichii/Lichii.AppImage",
+			Arguments: packaging.NoArguments(),
+			Source: github.Release(
+				"zortos293/Lichii",
+				cli.ArchVariant(
+					"lichii-linux-x86_64-pgo.AppImage", // amd64
+					"lichii-linux-aarch64.AppImage",    // arm64
+				),
+			),
+		}, &macos.Application{
+			AppID:     "lichii",
+			Launcher:  "$EMULATORS/Lichii/lichii.app",
+			Arguments: packaging.NoArguments(),
+			Source: github.Release(
+				"zortos293/Lichii",
+				cli.ArchVariant(
+					"lichii-macos-arm64.zip", // amd64 (WIP)
+					"lichii-macos-arm64.zip", // arm64
+				),
+			),
+		}, &windows.Executable{
+			AppID:       "Lichii",
+			Installer:   "",
+			Uninstaller: "",
+			Launcher:    "$EMULATORS/Lichii/lichii.exe",
+			Arguments:   packaging.NoArguments(),
+			Source: github.Release(
+				"zortos293/Lichii",
+				cli.ArchVariant(
+					"lichii-windows-x86_64-pgo.zip", // amd64
+					"lichii-windows-x86_64-pgo.zip", // arm64 (WIP)
+				),
+			),
+		}),
+	}
+}
+
 // Installer for MelonDS
 func MelonDS() *packaging.Program {
 	return &packaging.Program{

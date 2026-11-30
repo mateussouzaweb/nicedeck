@@ -423,6 +423,22 @@ func GetStates(options *Options) ([]*State, error) {
 		},
 	})
 
+	// Lichii
+	states = append(states, &State{
+		Platform:    "SWITCH2",
+		Emulator:    "Lichii",
+		Type:        "folder",
+		Destination: "$STATE/Lichii/nand/user/save",
+		Source: &Source{
+			Linux: []string{"$SHARE/lichii/nand/user/save"},
+			MacOS: []string{"$CONFIG/lichii/nand/user/save"},
+			Windows: []string{
+				"$CONFIG/lichii/nand/user/save",
+				"$EMULATORS/Lichii/user/nand/user/save",
+			},
+		},
+	})
+
 	// Cemu
 	states = append(states, &State{
 		Platform:    "WIIU",

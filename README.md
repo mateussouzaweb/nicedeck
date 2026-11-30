@@ -118,6 +118,7 @@ Console Emulators:
 - Nintendo GameCube - [Dolphin](https://dolphin-emu.org)
 - Nintendo Switch - [Eden](https://eden-emu.dev)
 - Nintendo Switch - [Ryujinx](https://ryujinx.app)
+- Nintendo Switch 2 - [Lichii](https://github.com/zortos293/Lichii)
 - Nintendo Wii - [Dolphin](https://dolphin-emu.org)
 - Nintendo Wii U - [Cemu](https://cemu.info)
 - Sega Dreamcast - [Flycast](https://github.com/flyinghead/flycast)

@@ -19,6 +19,7 @@ Use the table below to guide you on where you should put your ROMs based on thei
 | Nintendo Game Boy Advance | mGBA                    | ``$ROMS/GBA``     |
 | Nintendo GameCube         | Dolphin                 | ``$ROMS/GC``      |
 | Nintendo Switch           | Eden / Ryujinx          | ``$ROMS/SWITCH``  |
+| Nintendo Switch 2         | Lichii                  | ``$ROMS/SWITCH2`` |
 | Nintendo Wii              | Dolphin                 | ``$ROMS/WII``     |
 | Nintendo Wii U            | Cemu                    | ``$ROMS/WIIU``    |
 | Sega Dreamcast            | Flycast / Redream       | ``$ROMS/DC``      |
