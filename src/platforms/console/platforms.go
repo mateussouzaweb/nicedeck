@@ -302,9 +302,9 @@ func GetPlatforms() ([]*Platform, error) {
 
 	platforms = append(platforms, &Platform{
 		Type:      "native",
-		Name:      "SWITCH",
+		Name:      "NS1",
 		Console:   "Nintendo Switch",
-		Folder:    "SWITCH",
+		Folder:    "NS1",
 		Available: false,
 		Installed: false,
 		Emulators: []*Emulator{{
@@ -328,9 +328,9 @@ func GetPlatforms() ([]*Platform, error) {
 
 	platforms = append(platforms, &Platform{
 		Type:      "native",
-		Name:      "SWITCH2",
+		Name:      "NS2",
 		Console:   "Nintendo Switch 2",
-		Folder:    "SWITCH2",
+		Folder:    "NS2",
 		Available: false,
 		Installed: false,
 		Emulators: []*Emulator{{

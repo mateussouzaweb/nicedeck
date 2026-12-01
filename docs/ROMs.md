@@ -18,8 +18,8 @@ Use the table below to guide you on where you should put your ROMs based on thei
 | Nintendo DS               | MelonDS                 | ``$ROMS/DS``      |
 | Nintendo Game Boy Advance | mGBA                    | ``$ROMS/GBA``     |
 | Nintendo GameCube         | Dolphin                 | ``$ROMS/GC``      |
-| Nintendo Switch           | Eden / Ryujinx          | ``$ROMS/SWITCH``  |
-| Nintendo Switch 2         | Lichii                  | ``$ROMS/SWITCH2`` |
+| Nintendo Switch           | Eden / Ryujinx          | ``$ROMS/NS1``     |
+| Nintendo Switch 2         | Lichii                  | ``$ROMS/NS2``     |
 | Nintendo Wii              | Dolphin                 | ``$ROMS/WII``     |
 | Nintendo Wii U            | Cemu                    | ``$ROMS/WIIU``    |
 | Sega Dreamcast            | Flycast / Redream       | ``$ROMS/DC``      |
@@ -35,9 +35,9 @@ Please note that it's very important to have the ROMs in the correct location. A
 
 If you want to enforce a specific emulator for a subset of ROMs, you should create a subfolder with the emulator name to enforce it:
 
-- ``$ROMS/SWITCH/Eden`` - Games that should always use the Eden emulator
-- ``$ROMS/SWITCH/Ryujinx`` - Games that should always use the Ryujinx emulator
-- ``$ROMS/SWITCH`` - Games that should use the default emulator for that platform
+- ``$ROMS/NS1/Eden`` - Games that should always use the Eden emulator
+- ``$ROMS/NS1/Ryujinx`` - Games that should always use the Ryujinx emulator
+- ``$ROMS/NS1`` - Games that should use the default emulator for that platform
 
 Another important aspect of ROM organization is the exclude patterns. Please keep in mind that the parser will ignore any content where the path follows these patterns:
 

@@ -392,7 +392,7 @@ func GetStates(options *Options) ([]*State, error) {
 
 	// Eden
 	states = append(states, &State{
-		Platform:    "SWITCH",
+		Platform:    "NS1",
 		Emulator:    "Eden",
 		Type:        "folder",
 		Destination: "$STATE/Eden/nand/user/save",
@@ -409,7 +409,7 @@ func GetStates(options *Options) ([]*State, error) {
 	// Ryujinx save state in two folders
 	// We also sync the profiles.json file to avoid losing user reference
 	states = append(states, &State{
-		Platform:    "SWITCH",
+		Platform:    "NS1",
 		Emulator:    "Ryujinx",
 		Type:        "folder",
 		Destination: "$STATE/Ryujinx/bis/user/save",
@@ -422,7 +422,7 @@ func GetStates(options *Options) ([]*State, error) {
 			Windows: []string{"$CONFIG/Ryujinx/bis/user/save"},
 		},
 	}, &State{
-		Platform:    "SWITCH",
+		Platform:    "NS1",
 		Emulator:    "Ryujinx",
 		Type:        "folder",
 		Destination: "$STATE/Ryujinx/bis/user/saveMeta",
@@ -435,7 +435,7 @@ func GetStates(options *Options) ([]*State, error) {
 			Windows: []string{"$CONFIG/Ryujinx/bis/user/saveMeta"},
 		},
 	}, &State{
-		Platform:    "SWITCH",
+		Platform:    "NS1",
 		Emulator:    "Ryujinx",
 		Type:        "file",
 		Destination: "$STATE/Ryujinx/system/Profiles.json",
@@ -451,7 +451,7 @@ func GetStates(options *Options) ([]*State, error) {
 
 	// Lichii
 	states = append(states, &State{
-		Platform:    "SWITCH2",
+		Platform:    "NS2",
 		Emulator:    "Lichii",
 		Type:        "folder",
 		Destination: "$STATE/Lichii/nand/user/save",
