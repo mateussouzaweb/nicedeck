@@ -359,6 +359,61 @@ func Gopher64() *packaging.Program {
 	}
 }
 
+// Installer for KytyPS5
+func KytyPS5() *packaging.Program {
+	return &packaging.Program{
+		ID:          "kytyps5",
+		Name:        "KytyPS5",
+		Description: "Emulator for Sony PlayStation 5",
+		Category:    "Emulators",
+		Tags:        []string{"Emulator"},
+		Flags:       []string{},
+		Folders:     []string{"$EMULATORS", "$STATE/KytyPS5", "$ROMS/PS5", "$BIOS/PS5"},
+		Website:     "https://github.com/KytyPS5/KytyPS5",
+		IconURL:     assets.Icon("05e19f8bd5952b031d5339db607d22ef.png"),
+		LogoURL:     assets.Logo("4e305a9596530a45a64e8d222ae4674b.png"),
+		CoverURL:    assets.Cover("941161fc1f7c173b059892d7158bcea1.png"),
+		BannerURL:   assets.Banner("1ca067c39a90c86c77e307b7e976e4ff.png"),
+		HeroURL:     assets.Hero("c1cc2f878ebfe58af0fba91d72db7cb1.png"),
+		Package: packaging.Best(&linux.Binary{
+			AppID:     "kytyps5",
+			Launcher:  "$APPLICATIONS/KytyPS5/kyty_launcher",
+			Arguments: packaging.NoArguments(),
+			Source: github.Release(
+				"https://github.com/KytyPS5/KytyPS5",
+				cli.ArchVariant(
+					"KytyPS5-*-Linux-x86_64.tar.gz", // amd64
+					"KytyPS5-*-Linux-x86_64.tar.gz", // arm64 (WIP)
+				),
+			),
+		}, &macos.Application{
+			AppID:     "kytyps5",
+			Launcher:  "$APPLICATIONS/KytyPS5/KytyPS5.app",
+			Arguments: packaging.NoArguments(),
+			Source: github.Release(
+				"https://github.com/KytyPS5/KytyPS5",
+				cli.ArchVariant(
+					"KytyPS5-*-macOS-x86_64", // amd64
+					"KytyPS5-*-macOS-x86_64", // arm64 (WIP)
+				),
+			),
+		}, &windows.Executable{
+			AppID:       "KytyPS5",
+			Installer:   "",
+			Uninstaller: "",
+			Launcher:    "$APPLICATIONS/KytyPS5/kyty_launcher.exe",
+			Arguments:   packaging.NoArguments(),
+			Source: github.Release(
+				"https://github.com/KytyPS5/KytyPS5",
+				cli.ArchVariant(
+					"KytyPS5-*-Windows-x64.zip", // amd64
+					"KytyPS5-*-Windows-x64.zip", // arm64 (WIP)
+				),
+			),
+		}),
+	}
+}
+
 // Installer for Lichii
 func Lichii() *packaging.Program {
 	return &packaging.Program{
@@ -514,7 +569,7 @@ func PCSX2() *packaging.Program {
 	return &packaging.Program{
 		ID:          "pcsx2",
 		Name:        "PCSX2",
-		Description: "Emulator for Sony Playstation 2",
+		Description: "Emulator for Sony PlayStation 2",
 		Category:    "Emulators",
 		Tags:        []string{"Emulator"},
 		Flags:       []string{},
@@ -563,7 +618,7 @@ func PPSSPP() *packaging.Program {
 	return &packaging.Program{
 		ID:          "ppsspp",
 		Name:        "PPSSPP",
-		Description: "Emulator for Sony Playstation Portable",
+		Description: "Emulator for Sony PlayStation Portable",
 		Category:    "Emulators",
 		Tags:        []string{"Emulator"},
 		Flags:       []string{},
@@ -670,7 +725,7 @@ func RPCS3() *packaging.Program {
 	return &packaging.Program{
 		ID:          "rpcs3",
 		Name:        "RPCS3",
-		Description: "Emulator for Sony Playstation 3",
+		Description: "Emulator for Sony PlayStation 3",
 		Category:    "Emulators",
 		Tags:        []string{"Emulator"},
 		Flags:       []string{},
@@ -774,7 +829,7 @@ func ShadPS4() *packaging.Program {
 	return &packaging.Program{
 		ID:          "shadps4",
 		Name:        "ShadPS4",
-		Description: "Emulator for Sony Playstation 4",
+		Description: "Emulator for Sony PlayStation 4",
 		Category:    "Emulators",
 		Tags:        []string{"Emulator"},
 		Flags:       []string{},
@@ -829,7 +884,7 @@ func Vita3K() *packaging.Program {
 	return &packaging.Program{
 		ID:          "vita3k",
 		Name:        "Vita3k",
-		Description: "Emulator for Sony Playstation Vita",
+		Description: "Emulator for Sony PlayStation Vita",
 		Category:    "Emulators",
 		Tags:        []string{"Emulator"},
 		Flags:       []string{},

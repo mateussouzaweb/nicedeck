@@ -23,13 +23,13 @@ Use the table below to guide you on where you should put your ROMs based on thei
 | Nintendo Wii              | Dolphin                 | ``$ROMS/WII``     |
 | Nintendo Wii U            | Cemu                    | ``$ROMS/WIIU``    |
 | Sega Dreamcast            | Flycast / Redream       | ``$ROMS/DC``      |
-| Sony Playstation 1        | DuckStation             | ``$ROMS/PS1``     |
-| Sony Playstation 2        | PCSX2                   | ``$ROMS/PS2``     |
-| Sony Playstation 3        | RPCS3                   | ``$ROMS/PS3``     |
-| Sony Playstation 4        | ShadPS4                 | ``$ROMS/PS4``     |
-| Sony Playstation 5        | --                      | ``$ROMS/PS5``     |
-| Sony Playstation Portable | PPSSPP                  | ``$ROMS/PSP``     |
-| Sony Playstation Vita     | Vita3K                  | ``$ROMS/PSVITA``  |
+| Sony PlayStation 1        | DuckStation             | ``$ROMS/PS1``     |
+| Sony PlayStation 2        | PCSX2                   | ``$ROMS/PS2``     |
+| Sony PlayStation 3        | RPCS3                   | ``$ROMS/PS3``     |
+| Sony PlayStation 4        | ShadPS4                 | ``$ROMS/PS4``     |
+| Sony PlayStation 5        | KytyPS5                 | ``$ROMS/PS5``     |
+| Sony PlayStation Portable | PPSSPP                  | ``$ROMS/PSP``     |
+| Sony PlayStation Vita     | Vita3K                  | ``$ROMS/PSVITA``  |
 
 Please note that it's very important to have the ROMs in the correct location. Any ROM outside of these directories will not be parsed by NiceDeck and consequently will not be available in the ``Steam Library`` as a direct shortcut to the game.
 

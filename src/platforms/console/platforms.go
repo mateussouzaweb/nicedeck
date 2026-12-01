@@ -245,7 +245,15 @@ func GetPlatforms() ([]*Platform, error) {
 		Folder:    "PS5",
 		Available: false,
 		Installed: false,
-		Emulators: []*Emulator{},
+		Emulators: []*Emulator{{
+			Name:          "KytyPS5",
+			Program:       "kytyps5",
+			Available:     false,
+			Installed:     false,
+			Executable:    "",
+			Extensions:    ".ps5 .zar",
+			LaunchOptions: "${ROM}",
+		}},
 	})
 
 	platforms = append(platforms, &Platform{

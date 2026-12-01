@@ -33,6 +33,7 @@ func GetPrograms() ([]*packaging.Program, error) {
 	programs = append(programs, GoogleChrome())
 	programs = append(programs, Gopher64())
 	programs = append(programs, HeroicGamesLauncher())
+	programs = append(programs, KytyPS5())
 	programs = append(programs, Lichii())
 	programs = append(programs, MelonDS())
 	programs = append(programs, MGBA())

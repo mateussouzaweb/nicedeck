@@ -123,12 +123,13 @@ Console Emulators:
 - Nintendo Wii U - [Cemu](https://cemu.info)
 - Sega Dreamcast - [Flycast](https://github.com/flyinghead/flycast)
 - Sega Dreamcast - [Redream](https://redream.io)
-- Sony Playstation 1 - [DuckStation](https://www.duckstation.org)
-- Sony Playstation 2 - [PCSX2](https://pcsx2.net)
-- Sony Playstation 3 - [RPCS3](https://rpcs3.net)
-- Sony Playstation 4 - [ShadPS4](https://shadps4.net)
-- Sony Playstation Portable - [PPSSPP](https://www.ppsspp.org)
-- Sony Playstation Vita - [Vita3K](https://vita3k.org)
+- Sony PlayStation 1 - [DuckStation](https://www.duckstation.org)
+- Sony PlayStation 2 - [PCSX2](https://pcsx2.net)
+- Sony PlayStation 3 - [RPCS3](https://rpcs3.net)
+- Sony PlayStation 4 - [ShadPS4](https://shadps4.net)
+- Sony PlayStation 5 - [KytyPS5](https://kytyps5.github.io)
+- Sony PlayStation Portable - [PPSSPP](https://www.ppsspp.org)
+- Sony PlayStation Vita - [Vita3K](https://vita3k.org)
 
 Game Launchers and Stores:
 

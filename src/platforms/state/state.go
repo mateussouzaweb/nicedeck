@@ -322,6 +322,19 @@ func GetStates(options *Options) ([]*State, error) {
 		},
 	})
 
+	// KytyPS5
+	// Save folder is expected to be inside the emulator folder
+	states = append(states, &State{
+		Platform:    "PS5",
+		Emulator:    "KytyPS5",
+		Type:        "folder",
+		Destination: "$STATE/KytyPS5/_SaveData",
+		Source: &Source{
+			Linux:   []string{"$EMULATORS/KytyPS5/_SaveData"},
+			Windows: []string{"$EMULATORS/KytyPS5/_SaveData"},
+		},
+	})
+
 	// PPSSPP
 	states = append(states, &State{
 		Platform:    "PSP",
