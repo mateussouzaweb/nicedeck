@@ -377,7 +377,7 @@ func KytyPS5() *packaging.Program {
 		HeroURL:     assets.Hero("c1cc2f878ebfe58af0fba91d72db7cb1.png"),
 		Package: packaging.Best(&linux.Binary{
 			AppID:     "kytyps5",
-			Launcher:  "$APPLICATIONS/KytyPS5/kyty_launcher",
+			Launcher:  "$EMULATORS/KytyPS5/kyty_launcher",
 			Arguments: packaging.NoArguments(),
 			Source: github.Release(
 				"https://github.com/KytyPS5/KytyPS5",
@@ -388,7 +388,7 @@ func KytyPS5() *packaging.Program {
 			),
 		}, &macos.Application{
 			AppID:     "kytyps5",
-			Launcher:  "$APPLICATIONS/KytyPS5/KytyPS5.app",
+			Launcher:  "$EMULATORS/KytyPS5/KytyPS5.app",
 			Arguments: packaging.NoArguments(),
 			Source: github.Release(
 				"https://github.com/KytyPS5/KytyPS5",
@@ -401,7 +401,7 @@ func KytyPS5() *packaging.Program {
 			AppID:       "KytyPS5",
 			Installer:   "",
 			Uninstaller: "",
-			Launcher:    "$APPLICATIONS/KytyPS5/kyty_launcher.exe",
+			Launcher:    "$EMULATORS/KytyPS5/kyty_launcher.exe",
 			Arguments:   packaging.NoArguments(),
 			Source: github.Release(
 				"https://github.com/KytyPS5/KytyPS5",
@@ -897,7 +897,7 @@ func SharpEmu() *packaging.Program {
 		HeroURL:     assets.Hero("56a99a5e5416a9298d43e699d4b6c538.png"),
 		Package: packaging.Best(&linux.Binary{
 			AppID:     "sharpemu",
-			Launcher:  "$APPLICATIONS/SharpEmu/SharpEmu",
+			Launcher:  "$EMULATORS/SharpEmu/SharpEmu",
 			Arguments: packaging.NoArguments(),
 			Source: github.Release(
 				"https://github.com/sharpemu/sharpemu",
@@ -910,7 +910,7 @@ func SharpEmu() *packaging.Program {
 			AppID:       "SharpEmu",
 			Installer:   "",
 			Uninstaller: "",
-			Launcher:    "$APPLICATIONS/SharpEmu/SharpEmu.exe",
+			Launcher:    "$EMULATORS/SharpEmu/SharpEmu.exe",
 			Arguments:   packaging.NoArguments(),
 			Source: github.Release(
 				"https://github.com/sharpemu/sharpemu",
