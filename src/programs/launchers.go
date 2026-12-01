@@ -1,18 +1,9 @@
 package programs
 
 import (
-	"fmt"
-
-	"github.com/mateussouzaweb/nicedeck/src/esde/esde"
-	"github.com/mateussouzaweb/nicedeck/src/fs"
 	"github.com/mateussouzaweb/nicedeck/src/packaging"
-	"github.com/mateussouzaweb/nicedeck/src/packaging/linux"
-	"github.com/mateussouzaweb/nicedeck/src/packaging/macos"
-	"github.com/mateussouzaweb/nicedeck/src/packaging/proton"
-	"github.com/mateussouzaweb/nicedeck/src/packaging/windows"
 	"github.com/mateussouzaweb/nicedeck/src/programs/assets"
-	"github.com/mateussouzaweb/nicedeck/src/programs/website"
-	"github.com/mateussouzaweb/nicedeck/src/steam/steam"
+	"github.com/mateussouzaweb/nicedeck/src/programs/packages"
 )
 
 // Installer for Amazon Games
@@ -31,18 +22,7 @@ func AmazonGames() *packaging.Program {
 		CoverURL:    assets.Cover("bc5787c3784d39729b4d950eb5143cd2.png"),
 		BannerURL:   assets.Banner("110c01f002b7848d931b406b6adee66c.png"),
 		HeroURL:     assets.Hero("a21e85aedf84619520f0c5e30bd55042.png"),
-		Package: packaging.Best(&proton.Proton{
-			AppID:       "amazon-games",
-			Installer:   "$DOWNLOADS/AmazonGamesSetup.exe",
-			Uninstaller: "$APPDATA/Local/Amazon Games/App/Uninstall Amazon Games.exe",
-			Launcher:    "$APPDATA/Local/Amazon Games/App/Amazon Games.exe",
-			Arguments:   packaging.NoArguments(),
-			Source:      website.Link("https://download.amazongames.com/AmazonGamesSetup.exe"),
-		}, &windows.WinGet{
-			AppID:     "Amazon.Games",
-			Launcher:  "$APPDATA/Local/Amazon Games/App/Amazon Games.exe",
-			Arguments: packaging.NoArguments(),
-		}),
+		Package:     packages.AmazonGames(),
 	}
 }
 
@@ -62,32 +42,7 @@ func BattleNet() *packaging.Program {
 		CoverURL:    assets.Cover("356c41d28e278e936b46739712043616.png"),
 		BannerURL:   assets.Banner("95dc580680cdd8578951011c081121c4.png"),
 		HeroURL:     assets.Hero("9f319422ca17b1082ea49820353f14ab.jpg"),
-		Package: packaging.Best(&proton.Proton{
-			AppID:       "battle-net",
-			Installer:   "$DOWNLOADS/Battle.net-Setup.exe",
-			Uninstaller: "$PROGRAMDATA/Battle.net/Agent/Blizzard Uninstaller.exe",
-			Launcher:    "$PROGRAMS_X86/Battle.net/Battle.net.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: website.Release(
-				"https://download.battle.net/?product=bnetdesk", "",
-				"https://downloader.battle.net/*os=win*version=Live",
-			),
-		}, &macos.Homebrew{
-			AppID:     "battle-net",
-			Launcher:  "/Applications/Battle.net.app",
-			Arguments: packaging.NoArguments(),
-		}, &windows.WinGet{
-			AppID:    "Blizzard.BattleNet",
-			Launcher: "$PROGRAMS_X86/Battle.net/Battle.net.exe",
-			Arguments: &packaging.Arguments{
-				Install: []string{
-					"--locale=en-US",
-					fmt.Sprintf("--location=\"%s\"", fs.ExpandPath("$PROGRAMS_X86/Battle.net")),
-				},
-				Remove:   []string{},
-				Shortcut: []string{},
-			},
-		}),
+		Package:     packages.BattleNet(),
 	}
 }
 
@@ -107,29 +62,7 @@ func EAApp() *packaging.Program {
 		CoverURL:    assets.Cover("67fce8ab05c7c0a28fa66b353e813cbd.png"),
 		BannerURL:   assets.Banner("f1b499e8db3046ebec712209e22f830d.png"),
 		HeroURL:     assets.Hero("6458ed5e1bb03b8da47c065c2f647b26.png"),
-		Package: packaging.Best(&proton.Proton{
-			AppID:       "ea-app",
-			Installer:   "$DOWNLOADS/EAappInstaller.exe",
-			Uninstaller: "$DOWNLOADS/EAappInstaller.exe",
-			Launcher:    "$PROGRAMS/Electronic Arts/EA Desktop/*/EA Desktop/EADesktop.exe",
-			Arguments: &packaging.Arguments{
-				Install:  []string{"/quiet"},
-				Remove:   []string{"/uninstall", "/quiet"},
-				Shortcut: []string{},
-			},
-			Source: website.Release(
-				"https://www.ea.com/ea-app", "",
-				"https:*/EAappInstaller.exe",
-			),
-		}, &macos.Homebrew{
-			AppID:     "ea",
-			Launcher:  "/Applications/EA app.app",
-			Arguments: packaging.NoArguments(),
-		}, &windows.WinGet{
-			AppID:     "ElectronicArts.EADesktop",
-			Launcher:  "$PROGRAMS/Electronic Arts/EA Desktop/*/EA Desktop/EADesktop.exe",
-			Arguments: packaging.NoArguments(),
-		}),
+		Package:     packages.EAApp(),
 	}
 }
 
@@ -149,26 +82,7 @@ func EpicGames() *packaging.Program {
 		CoverURL:    assets.Cover("67f56a2fe648cfdb82822bfdc360ef6a.png"),
 		BannerURL:   assets.Banner("02d7e610ae675ae3be88626d18fa7999.png"),
 		HeroURL:     assets.Hero("164fbf608021ece8933758ee2b28dd7d.png"),
-		Package: packaging.Best(&proton.Proton{
-			AppID:       "epic-games",
-			Installer:   "$DOWNLOADS/EpicGamesLauncherInstaller.msi",
-			Uninstaller: "$DOWNLOADS/EpicGamesLauncherInstaller.msi",
-			Launcher:    "$PROGRAMS/Epic Games/Launcher/Portal/Binaries/Win64/EpicGamesLauncher.exe",
-			Arguments: &packaging.Arguments{
-				Install:  []string{"-opengl"},
-				Remove:   []string{"-opengl"},
-				Shortcut: []string{"-opengl"},
-			},
-			Source: website.Link("https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi"),
-		}, &macos.Homebrew{
-			AppID:     "epic-games",
-			Launcher:  "/Applications/Epic Games Launcher.app",
-			Arguments: packaging.NoArguments(),
-		}, &windows.WinGet{
-			AppID:     "EpicGames.EpicGamesLauncher",
-			Launcher:  "$PROGRAMS/Epic Games/Launcher/Portal/Binaries/Win64/EpicGamesLauncher.exe",
-			Arguments: packaging.NoArguments(),
-		}),
+		Package:     packages.EpicGames(),
 	}
 }
 
@@ -188,7 +102,7 @@ func ESDE() *packaging.Program {
 		CoverURL:    assets.Cover("21bd6ea21e43de6dc80e2bc8917f4ba3.png"),
 		BannerURL:   assets.Banner("67a900732336f1ce9d0c0496352fa9ab.png"),
 		HeroURL:     assets.Hero("9323f21f2098b7288267c785458548b2.png"),
-		Package:     esde.GetPackage(),
+		Package:     packages.ESDE(),
 	}
 }
 
@@ -208,29 +122,7 @@ func GOGGalaxy() *packaging.Program {
 		CoverURL:    assets.Cover("c3d13ca6a5797b92dcaf18529d9d795f.png"),
 		BannerURL:   assets.Banner("5f77d1e72f72a5ea4cfd99b4a21e7fdd.png"),
 		HeroURL:     assets.Hero("01ccb68a74dd1edfbccbd76d86dbd51f.png"),
-		Package: packaging.Best(&proton.Proton{
-			AppID:       "gog-galaxy",
-			Installer:   "$DOWNLOADS/GOG_Galaxy_2.0.exe",
-			Uninstaller: "$PROGRAMS/GOG Galaxy/unins000.exe",
-			Launcher:    "$PROGRAMS/GOG Galaxy/GalaxyClient.exe",
-			Arguments: &packaging.Arguments{
-				Install:  []string{"/silent"},
-				Remove:   []string{"/SILENT"},
-				Shortcut: []string{},
-			},
-			Source: website.Release(
-				"https://www.gog.com/galaxy", "",
-				"https:*/download/GOG_Galaxy_2.0.exe",
-			),
-		}, &macos.Homebrew{
-			AppID:     "gog-galaxy",
-			Launcher:  "/Applications/GOG Galaxy.app",
-			Arguments: packaging.NoArguments(),
-		}, &windows.WinGet{
-			AppID:     "GOG.Galaxy",
-			Launcher:  "$PROGRAMS/GOG Galaxy/GalaxyClient.exe",
-			Arguments: packaging.NoArguments(),
-		}),
+		Package:     packages.GOGGalaxy(),
 	}
 }
 
@@ -250,22 +142,7 @@ func HeroicGamesLauncher() *packaging.Program {
 		CoverURL:    assets.Cover("2b1c6cedeaf9571589e3dc9d51ba20e5.png"),
 		BannerURL:   assets.Banner("94e8e64cdefe77dcc168855c54f14acd.png"),
 		HeroURL:     assets.Hero("bee5ca2551bf346f067a3ac16057bc40.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "com.heroicgameslauncher.hgl",
-			Namespace: "system",
-			Overrides: []string{
-				fmt.Sprintf("--filesystem=%s", fs.ExpandPath("$GAMES")),
-			},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Homebrew{
-			AppID:     "heroic",
-			Launcher:  "/Applications/Heroic.app",
-			Arguments: packaging.NoArguments(),
-		}, &windows.WinGet{
-			AppID:     "HeroicGamesLauncher.HeroicGamesLauncher",
-			Launcher:  "$PROGRAMS/Heroic/Heroic.exe",
-			Arguments: packaging.NoArguments(),
-		}),
+		Package:     packages.HeroicGamesLauncher(),
 	}
 }
 
@@ -285,21 +162,7 @@ func RockstarGamesLauncher() *packaging.Program {
 		CoverURL:    assets.Cover("2bc672f0fd9c47a0e2951faadd55d235.png"),
 		BannerURL:   assets.Banner("7e75c1d8e99a454eb443e86d28c979ea.png"),
 		HeroURL:     assets.Hero("e14a79a0a67da822e7445954ddf3e63d.png"),
-		Package: packaging.Best(&proton.Proton{
-			AppID:       "rockstar-games-launcher",
-			Installer:   "$DOWNLOADS/RockstarGamesLauncher.exe",
-			Uninstaller: "$PROGRAMS/Rockstar Games/Launcher/uninstall.exe",
-			Launcher:    "$PROGRAMS/Rockstar Games/Launcher/Launcher.exe",
-			Arguments:   packaging.NoArguments(),
-			Source:      website.Link("https://gamedownloads.rockstargames.com/public/installer/Rockstar-Games-Launcher.exe"),
-		}, &windows.Executable{
-			AppID:       "RockstarGamesLauncher",
-			Installer:   "$DOWNLOADS/RockstarGamesLauncher.exe",
-			Uninstaller: "$PROGRAMS/Rockstar Games/Launcher/uninstall.exe",
-			Launcher:    "$PROGRAMS/Rockstar Games/Launcher/Launcher.exe",
-			Arguments:   packaging.NoArguments(),
-			Source:      website.Link("https://gamedownloads.rockstargames.com/public/installer/Rockstar-Games-Launcher.exe"),
-		}),
+		Package:     packages.RockstarGamesLauncher(),
 	}
 }
 
@@ -319,7 +182,7 @@ func Steam() *packaging.Program {
 		CoverURL:    assets.Cover("c5174327c1975f78b7ffc788ed60b80e.png"),
 		BannerURL:   assets.Banner("0e18441e60c88b9af7ebde5cdf65a23a.jpg"),
 		HeroURL:     assets.Hero("63ca87b524b54b70a2bb83a5d20909c0.jpg"),
-		Package:     steam.GetPackage(),
+		Package:     packages.Steam(),
 	}
 }
 
@@ -339,21 +202,6 @@ func UbisoftConnect() *packaging.Program {
 		CoverURL:    assets.Cover("09d966b427fe08f5674b7e22a58bce8b.jpg"),
 		BannerURL:   assets.Banner("5070c1f86e4885d73865919ce537fd21.png"),
 		HeroURL:     assets.Hero("b1d49d65692f373bd3ae6ed4af9eda30.png"),
-		Package: packaging.Best(&proton.Proton{
-			AppID:       "ubisoft-connect",
-			Installer:   "$DOWNLOADS/UbisoftConnectInstaller.exe",
-			Uninstaller: "$PROGRAMS_X86/Ubisoft/Ubisoft Game Launcher/Uninstall.exe",
-			Launcher:    "$PROGRAMS_X86/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe",
-			Arguments: &packaging.Arguments{
-				Install:  []string{"/S"},
-				Remove:   []string{},
-				Shortcut: []string{},
-			},
-			Source: website.Link("https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe"),
-		}, &windows.WinGet{
-			AppID:     "Ubisoft.Connect",
-			Launcher:  "$PROGRAMS_X86/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe",
-			Arguments: packaging.NoArguments(),
-		}),
+		Package:     packages.UbisoftConnect(),
 	}
 }

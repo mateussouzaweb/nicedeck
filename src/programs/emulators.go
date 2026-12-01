@@ -1,15 +1,9 @@
 package programs
 
 import (
-	"github.com/mateussouzaweb/nicedeck/src/cli"
 	"github.com/mateussouzaweb/nicedeck/src/packaging"
-	"github.com/mateussouzaweb/nicedeck/src/packaging/linux"
-	"github.com/mateussouzaweb/nicedeck/src/packaging/macos"
-	"github.com/mateussouzaweb/nicedeck/src/packaging/windows"
 	"github.com/mateussouzaweb/nicedeck/src/programs/assets"
-	"github.com/mateussouzaweb/nicedeck/src/programs/forgejo"
-	"github.com/mateussouzaweb/nicedeck/src/programs/github"
-	"github.com/mateussouzaweb/nicedeck/src/programs/website"
+	"github.com/mateussouzaweb/nicedeck/src/programs/packages"
 )
 
 // Installer for Azahar
@@ -28,42 +22,7 @@ func Azahar() *packaging.Program {
 		CoverURL:    assets.Cover("4ff70a1c13ee2cf27853c7ae06425bc4.png"),
 		BannerURL:   assets.Banner("1f4181a701cdfb56675cc7c7f766d60d.png"),
 		HeroURL:     assets.Hero("bc6f714aa3dfeef9320a838b79515c2d.png"),
-		Package: packaging.Best(&linux.AppImage{
-			AppID:     "azahar",
-			Launcher:  "$EMULATORS/Azahar/azahar.AppImage",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/azahar-emu/azahar",
-				cli.ArchVariant(
-					"azahar.AppImage", // amd64
-					"azahar.AppImage", // arm64 (WIP)
-				),
-			),
-		}, &macos.Application{
-			AppID:     "azahar",
-			Launcher:  "$EMULATORS/Azahar/Azahar.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/azahar-emu/azahar",
-				cli.ArchVariant(
-					"azahar-*-macos-x86_64.zip", // amd64
-					"azahar-*-macos-arm64.zip",  // arm64
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "Azahar",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Azahar/azahar.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/azahar-emu/azahar",
-				cli.ArchVariant(
-					"azahar-*-windows-msvc.zip", // amd64
-					"azahar-*-windows-msvc.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Azahar(),
 	}
 }
 
@@ -83,36 +42,7 @@ func Cemu() *packaging.Program {
 		CoverURL:    assets.Cover("9454c84816d82ed1092f2fe2919a3a8e.png"),
 		BannerURL:   assets.Banner("86fb4d9e1de18ebdb6fc534de828d605.png"),
 		HeroURL:     assets.Hero("d5da28d4865fb92720359db84e0dd0dd.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "info.cemu.Cemu",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "cemu",
-			Launcher:  "$EMULATORS/Cemu/Cemu.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/cemu-project/Cemu",
-				cli.ArchVariant(
-					"cemu-*-macos-*-x64.dmg", // amd64
-					"cemu-*-macos-*-x64.dmg", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "Cemu",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Cemu/Cemu.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/cemu-project/Cemu",
-				cli.ArchVariant(
-					"cemu-*-windows-x64.zip", // amd64
-					"cemu-*-windows-x64.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Cemu(),
 	}
 }
 
@@ -132,29 +62,7 @@ func Dolphin() *packaging.Program {
 		CoverURL:    assets.Cover("8a07e4382e18e3b9f5d2713aeaefc29b.png"),
 		BannerURL:   assets.Banner("cbec7ddbb30e261abd365bf9f814647d.png"),
 		HeroURL:     assets.Hero("c24f9ae141fa02c7fa1deea7e1149557.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "org.DolphinEmu.dolphin-emu",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "dolphin",
-			Launcher:  "$EMULATORS/Dolphin/Dolphin.app",
-			Arguments: packaging.NoArguments(),
-			Source: website.Link(
-				"https://dl.dolphin-emu.org/releases/2606a/dolphin-2606a-universal.dmg", // amd64 + arm64
-			),
-		}, &windows.Executable{
-			AppID:       "Dolphin",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Dolphin/Dolphin.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: website.Link(cli.ArchVariant(
-				"https://dl.dolphin-emu.org/releases/2606a/dolphin-2606a-x64.7z",   // amd64
-				"https://dl.dolphin-emu.org/releases/2606a/dolphin-2606a-arm64.7z", // arm64
-			)),
-		}),
+		Package:     packages.Dolphin(),
 	}
 }
 
@@ -174,39 +82,7 @@ func DuckStation() *packaging.Program {
 		CoverURL:    assets.Cover("1f7c9b9e37afcbd79ebff19b17837cad.png"),
 		BannerURL:   assets.Banner("9c94e659c62b84bf7b39c599b61bc7d3.png"),
 		HeroURL:     assets.Hero("127f12c937b4baf0a8922eb1384391cf.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "org.duckstation.DuckStation",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "duckstation",
-			Launcher:  "$EMULATORS/DuckStation/DuckStation.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/stenzek/duckstation",
-				cli.ArchVariant(
-					"duckstation-mac-release.zip", // amd64
-					"duckstation-mac-release.zip", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "DuckStation",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher: cli.ArchVariant(
-				"$EMULATORS/DuckStation/duckstation-qt-x64-ReleaseLTCG.exe",   // amd64
-				"$EMULATORS/DuckStation/duckstation-qt-ARM64-ReleaseLTCG.exe", // arm64
-			),
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/stenzek/duckstation",
-				cli.ArchVariant(
-					"duckstation-windows-x64-release.zip",   // amd64
-					"duckstation-windows-arm64-release.zip", // arm64
-				),
-			),
-		}),
+		Package:     packages.DuckStation(),
 	}
 }
 
@@ -226,45 +102,7 @@ func Eden() *packaging.Program {
 		CoverURL:    assets.Cover("174b4233c093b0bf83e7c6fca65fae2a.png"),
 		BannerURL:   assets.Banner("f0ba96a506d7109bd0ec7c26bc957911.png"),
 		HeroURL:     assets.Hero("a960ee65d36125cfe5f126bd326ff75b.png"),
-		Package: packaging.Best(&linux.AppImage{
-			AppID:     "eden",
-			Launcher:  "$EMULATORS/Eden/Eden.AppImage",
-			Arguments: packaging.NoArguments(),
-			Source: forgejo.Release(
-				"https://git.eden-emu.dev",
-				"eden-emu/eden",
-				cli.ArchVariant(
-					"Eden-Linux-*-amd64-gcc-standard.AppImage",   // amd64
-					"Eden-Linux-*-aarch64-gcc-standard.AppImage", // arm64
-				),
-			),
-		}, &macos.Application{
-			AppID:     "eden",
-			Launcher:  "$EMULATORS/Eden/Eden.app",
-			Arguments: packaging.NoArguments(),
-			Source: forgejo.Release(
-				"https://git.eden-emu.dev",
-				"eden-emu/eden",
-				cli.ArchVariant(
-					"Eden-macOS-*.tar.gz", // amd64 (WIP)
-					"Eden-macOS-*.tar.gz", // arm64
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "Eden",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Eden/eden.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: forgejo.Release(
-				"https://git.eden-emu.dev",
-				"eden-emu/eden",
-				cli.ArchVariant(
-					"Eden-Windows-*-amd64-msvc-standard.zip", // amd64
-					"Eden-Windows-*-arm64-msvc-standard.zip", // arm64
-				),
-			),
-		}),
+		Package:     packages.Eden(),
 	}
 }
 
@@ -284,36 +122,7 @@ func Flycast() *packaging.Program {
 		CoverURL:    assets.Cover("51cf6e65f8242f989f354bf9dfe5a019.png"),
 		BannerURL:   assets.Banner("46b3feb0521b4d823847ebbd4dd58ea6.png"),
 		HeroURL:     assets.Hero("c24f9ae141fa02c7fa1deea7e1149557.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "org.flycast.Flycast",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "flycast",
-			Launcher:  "$EMULATORS/Flycast/Flycast.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/flyinghead/flycast",
-				cli.ArchVariant(
-					"flycast-macOS-*.zip", // amd64
-					"flycast-macOS-*.zip", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "Flycast",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Flycast/flycast.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/flyinghead/flycast",
-				cli.ArchVariant(
-					"flycast-win64-*.zip", // amd64
-					"flycast-win64-*.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Flycast(),
 	}
 }
 
@@ -333,29 +142,7 @@ func Gopher64() *packaging.Program {
 		CoverURL:    assets.Cover("cbe8e5c0c6637bfd35ef7e118d8b503c.png"),
 		BannerURL:   assets.Banner("924a62b56da4bc854f1857a7bddc9316.png"),
 		HeroURL:     assets.Hero("24fb80299cb67e57544daa5d9b522de0.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "io.github.gopher64.gopher64",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Homebrew{
-			AppID:     "gopher64",
-			Launcher:  "/Applications/Gopher64.app",
-			Arguments: packaging.NoArguments(),
-		}, &windows.Executable{
-			AppID:       "Gopher64",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Gopher64/gopher64.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/gopher64/gopher64",
-				cli.ArchVariant(
-					"gopher64-windows-x86_64.exe",  // amd64
-					"gopher64-windows-aarch64.exe", // arm64
-				),
-			),
-		}),
+		Package:     packages.Gopher64(),
 	}
 }
 
@@ -375,42 +162,7 @@ func KytyPS5() *packaging.Program {
 		CoverURL:    assets.Cover("941161fc1f7c173b059892d7158bcea1.png"),
 		BannerURL:   assets.Banner("1ca067c39a90c86c77e307b7e976e4ff.png"),
 		HeroURL:     assets.Hero("c1cc2f878ebfe58af0fba91d72db7cb1.png"),
-		Package: packaging.Best(&linux.Binary{
-			AppID:     "kytyps5",
-			Launcher:  "$EMULATORS/KytyPS5/kyty_launcher",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/KytyPS5/KytyPS5",
-				cli.ArchVariant(
-					"KytyPS5-*-Linux-x86_64.tar.gz", // amd64
-					"KytyPS5-*-Linux-x86_64.tar.gz", // arm64 (WIP)
-				),
-			),
-		}, &macos.Application{
-			AppID:     "kytyps5",
-			Launcher:  "$EMULATORS/KytyPS5/KytyPS5.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/KytyPS5/KytyPS5",
-				cli.ArchVariant(
-					"KytyPS5-*-macOS-x86_64", // amd64
-					"KytyPS5-*-macOS-x86_64", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "KytyPS5",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/KytyPS5/kyty_launcher.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/KytyPS5/KytyPS5",
-				cli.ArchVariant(
-					"KytyPS5-*-Windows-x64.zip", // amd64
-					"KytyPS5-*-Windows-x64.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.KytyPS5(),
 	}
 }
 
@@ -430,42 +182,7 @@ func Lichii() *packaging.Program {
 		CoverURL:    assets.Cover("b876e66dceb26e6df5ad3013e6be7836.png"),
 		BannerURL:   assets.Banner("e2ae3b37c1a42aec154b604e009a56f6.png"),
 		HeroURL:     assets.Hero("0130b637d8377505bebd3ab1da33089a.png"),
-		Package: packaging.Best(&linux.AppImage{
-			AppID:     "lichii",
-			Launcher:  "$EMULATORS/Lichii/Lichii.AppImage",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"zortos293/Lichii",
-				cli.ArchVariant(
-					"lichii-linux-x86_64-pgo.AppImage", // amd64
-					"lichii-linux-aarch64.AppImage",    // arm64
-				),
-			),
-		}, &macos.Application{
-			AppID:     "lichii",
-			Launcher:  "$EMULATORS/Lichii/lichii.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"zortos293/Lichii",
-				cli.ArchVariant(
-					"lichii-macos-arm64.zip", // amd64 (WIP)
-					"lichii-macos-arm64.zip", // arm64
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "Lichii",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Lichii/lichii.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"zortos293/Lichii",
-				cli.ArchVariant(
-					"lichii-windows-x86_64-pgo.zip", // amd64
-					"lichii-windows-x86_64-pgo.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Lichii(),
 	}
 }
 
@@ -485,33 +202,7 @@ func MelonDS() *packaging.Program {
 		CoverURL:    assets.Cover("3b397c602f7c9226cbcb907b3d5e7d5e.png"),
 		BannerURL:   assets.Banner("0ec19bac435cd0ab3fcd2160491b0c7b.png"),
 		HeroURL:     assets.Hero("c24f9ae141fa02c7fa1deea7e1149557.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "net.kuribo64.melonDS",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "melonds",
-			Launcher:  "$EMULATORS/MelonDS/melonDS.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/melonDS-emu/melonDS",
-				"macOS-universal.zip", // amd64 + arm64
-			),
-		}, &windows.Executable{
-			AppID:       "MelonDS",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/MelonDS/melonDS.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/melonDS-emu/melonDS",
-				cli.ArchVariant(
-					"melonDS-windows-x86_64.zip", // amd64
-					"melonDS-windows-x86_64.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.MelonDS(),
 	}
 }
 
@@ -531,36 +222,7 @@ func MGBA() *packaging.Program {
 		CoverURL:    assets.Cover("d280a227a8ef77d87a5d18037c52776a.png"),
 		BannerURL:   assets.Banner("7088b9d5b6a444224cf6380dcfe61554.png"),
 		HeroURL:     assets.Hero("d470133ccf31f9bfdc1dcb45a30c73b1.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "io.mgba.mGBA",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "mgba",
-			Launcher:  "$EMULATORS/MGBA/mGBA.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/mgba-emu/mgba",
-				cli.ArchVariant(
-					"mGBA-*-macos.dmg", // amd64
-					"mGBA-*-macos.dmg", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "MGBA",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/MGBA/mGBA.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/mgba-emu/mgba",
-				cli.ArchVariant(
-					"mGBA-*-win64.7z", // amd64
-					"mGBA-*-win64.7z", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.MGBA(),
 	}
 }
 
@@ -580,36 +242,7 @@ func PCSX2() *packaging.Program {
 		CoverURL:    assets.Cover("3123b87d2cede1c04e380a71701ddfe8.png"),
 		BannerURL:   assets.Banner("f3a71cf60765edd14269d28819d15327.png"),
 		HeroURL:     assets.Hero("9cc25407f209e031babdac7d3c520ccb.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "net.pcsx2.PCSX2",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "pcsx2",
-			Launcher:  "$EMULATORS/PCSX2/PCSX2.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/PCSX2/pcsx2",
-				cli.ArchVariant(
-					"pcsx2-*-macos-Qt.tar.xz", // amd64
-					"pcsx2-*-macos-Qt.tar.xz", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "PCSX2",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/PCSX2/pcsx2-qt.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/PCSX2/pcsx2",
-				cli.ArchVariant(
-					"pcsx2-*-windows-x64-Qt.7z", // amd64
-					"pcsx2-*-windows-x64-Qt.7z", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.PCSX2(),
 	}
 }
 
@@ -629,39 +262,7 @@ func PPSSPP() *packaging.Program {
 		CoverURL:    assets.Cover("cf476046d346e8091393001a40a523dc.png"),
 		BannerURL:   assets.Banner("88a52c0d85339a377918fdc1ae9dc922.png"),
 		HeroURL:     assets.Hero("b51ecba56e03d4181e0006ff1e8a5355.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "org.ppsspp.PPSSPP",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "ppsspp",
-			Launcher:  "$EMULATORS/PPSSPP/PPSSPPSDL.app",
-			Arguments: packaging.NoArguments(),
-			Source: website.Release(
-				"https://www.ppsspp.org/download/", "",
-				cli.ArchVariant(
-					"https://www.ppsspp.org/files/*/PPSSPP_macOS.dmg", // amd64
-					"https://www.ppsspp.org/files/*/PPSSPP_macOS.dmg", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "PPSSPP",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher: cli.ArchVariant(
-				"$EMULATORS/PPSSPP/PPSSPPWindows64.exe",    // amd64
-				"$EMULATORS/PPSSPP/PPSSPPWindowsARM64.exe", // arm64
-			),
-			Arguments: packaging.NoArguments(),
-			Source: website.Release(
-				"https://www.ppsspp.org/download/", "",
-				cli.ArchVariant(
-					"https://www.ppsspp.org/files/*/ppsspp_win.zip",         // amd64
-					"https://www.ppsspp.org/files/*/PPSSPPWindowsARM64.zip", // arm64
-				),
-			),
-		}),
+		Package:     packages.PPSSPP(),
 	}
 }
 
@@ -681,42 +282,7 @@ func Redream() *packaging.Program {
 		CoverURL:    assets.Cover("dd5fbbf85c3198ece6dcd86166c58439.png"),
 		BannerURL:   assets.Banner("2e834824cdba6141dcb14688597a26fa.png"),
 		HeroURL:     assets.Hero("4853deb8a06838c502fc6cb6ce91f704.png"),
-		Package: packaging.Best(&linux.Binary{
-			AppID:     "redream",
-			Launcher:  "$EMULATORS/Redream/redream",
-			Arguments: packaging.NoArguments(),
-			Source: website.Release(
-				"https://redream.io/download",
-				"https://redream.io/",
-				cli.ArchVariant(
-					"download/redream.x86_64-linux-v*-*-*.tar.gz", // amd64
-					"download/redream.x86_64-linux-v*-*-*.tar.gz", // arm64 (WIP)
-				),
-			),
-		}, &macos.Application{
-			AppID:     "redream",
-			Launcher:  "$EMULATORS/Redream/redream.app",
-			Arguments: packaging.NoArguments(),
-			Source: website.Release(
-				"https://redream.io/download",
-				"https://redream.io/",
-				"download/redream.universal-mac-v*-*-*.tar.gz", // amd64 + arm64
-			),
-		}, &windows.Executable{
-			AppID:       "Redream",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Redream/redream.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: website.Release(
-				"https://redream.io/download",
-				"https://redream.io/",
-				cli.ArchVariant(
-					"download/redream.x86_64-windows-v*-*-*.zip", // amd64
-					"download/redream.x86_64-windows-v*-*-*.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Redream(),
 	}
 }
 
@@ -736,39 +302,7 @@ func RPCS3() *packaging.Program {
 		CoverURL:    assets.Cover("ace27c5277ecc8da47cd53ff5c82cb4f.png"),
 		BannerURL:   assets.Banner("cddaf8b03288749c50afecad7ac3c9a4.png"),
 		HeroURL:     assets.Hero("15c58997f6690dddb7c501e062a2d1ab.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "net.rpcs3.RPCS3",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "rpcs3",
-			Launcher:  "$EMULATORS/RPCS3/RPCS3.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				cli.ArchVariant(
-					"https://github.com/RPCS3/rpcs3-binaries-mac",       // amd64
-					"https://github.com/RPCS3/rpcs3-binaries-mac-arm64", // arm64
-				),
-				cli.ArchVariant(
-					"rpcs3-*_macos.7z",       // amd64
-					"rpcs3-*_macos_arm64.7z", // arm64
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "RPCS3",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/RPCS3/rpcs3.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/RPCS3/rpcs3-binaries-win",
-				cli.ArchVariant(
-					"rpcs3-*_win64.7z", // amd64
-					"rpcs3-*_win64.7z", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.RPCS3(),
 	}
 }
 
@@ -788,39 +322,7 @@ func Ryujinx() *packaging.Program {
 		CoverURL:    assets.Cover("1633727e16b29e084edf3da658e392d0.png"),
 		BannerURL:   assets.Banner("9024d61574fcc58378aedbad631674f9.png"),
 		HeroURL:     assets.Hero("573185e7a57bcdcd68d7895cf83ffe66.png"),
-		Package: packaging.Best(&linux.AppImage{
-			AppID:     "ryujinx",
-			Launcher:  "$EMULATORS/Ryujinx/Ryujinx.AppImage",
-			Arguments: packaging.NoArguments(),
-			Source: forgejo.Release(
-				"https://git.ryujinx.app", "projects/Ryubing",
-				cli.ArchVariant(
-					"ryujinx-*-x64.AppImage",   // amd64
-					"ryujinx-*-arm64.AppImage", // arm64
-				),
-			),
-		}, &macos.Application{
-			AppID:     "ryujinx",
-			Launcher:  "$EMULATORS/Ryujinx/Ryujinx.app",
-			Arguments: packaging.NoArguments(),
-			Source: forgejo.Release(
-				"https://git.ryujinx.app", "projects/Ryubing",
-				"ryujinx-*-macos_universal.app.tar.gz", // amd64 + arm64
-			),
-		}, &windows.Executable{
-			AppID:       "Ryujinx",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Ryujinx/Ryujinx.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: forgejo.Release(
-				"https://git.ryujinx.app", "projects/Ryubing",
-				cli.ArchVariant(
-					"ryujinx-*-win_x64.zip", // amd64
-					"ryujinx-*-win_x64.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Ryujinx(),
 	}
 }
 
@@ -840,42 +342,7 @@ func ShadPS4() *packaging.Program {
 		CoverURL:    assets.Cover("72251a01ac19b84c2208c2a6f18a17da.png"),
 		BannerURL:   assets.Banner("21483d9d9aca5bd442f292cef7bab951.png"),
 		HeroURL:     assets.Hero("cc5e9cea0a79b962c20a9231e65a06ef.jpg"),
-		Package: packaging.Best(&linux.AppImage{
-			AppID:     "net.shadps4.shadPS4",
-			Launcher:  "$EMULATORS/ShadPS4/shadPS4QtLauncher-qt.AppImage",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/shadps4-emu/shadps4-qtlauncher",
-				cli.ArchVariant(
-					"shadPS4QtLauncher-linux-qt-*.zip", // amd64
-					"shadPS4QtLauncher-linux-qt-*.zip", // arm64 (WIP)
-				),
-			),
-		}, &macos.Application{
-			AppID:     "shadps4",
-			Launcher:  "$EMULATORS/ShadPS4/shadPS4QtLauncher.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/shadps4-emu/shadps4-qtlauncher",
-				cli.ArchVariant(
-					"shadPS4QtLauncher-macos-qt-*.zip", // amd64
-					"shadPS4QtLauncher-macos-qt-*.zip", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "ShadPS4",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/ShadPS4/shadPS4QtLauncher.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/shadps4-emu/shadps4-qtlauncher",
-				cli.ArchVariant(
-					"shadPS4QtLauncher-win64-qt-*.zip", // amd64
-					"shadPS4QtLauncher-win64-qt-*.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.ShadPS4(),
 	}
 }
 
@@ -895,31 +362,7 @@ func SharpEmu() *packaging.Program {
 		CoverURL:    assets.Cover("e45268f2bd441ee525be549328fe3f8b.png"),
 		BannerURL:   assets.Banner("ce67fcbb8867654ee86829dab81eff4f.png"),
 		HeroURL:     assets.Hero("56a99a5e5416a9298d43e699d4b6c538.png"),
-		Package: packaging.Best(&linux.Binary{
-			AppID:     "sharpemu",
-			Launcher:  "$EMULATORS/SharpEmu/SharpEmu",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/sharpemu/sharpemu",
-				cli.ArchVariant(
-					"sharpemu-*-linux-x64.tar.gz", // amd64
-					"sharpemu-*-linux-x64.tar.gz", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "SharpEmu",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/SharpEmu/SharpEmu.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/sharpemu/sharpemu",
-				cli.ArchVariant(
-					"sharpemu-*-win-x64.zip", // amd64
-					"sharpemu-*-win-x64.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.SharpEmu(),
 	}
 }
 
@@ -939,42 +382,7 @@ func Vita3K() *packaging.Program {
 		CoverURL:    assets.Cover("d371697094a73577074c10fb6688f2ff.png"),
 		BannerURL:   assets.Banner("a1357c62042fedf5f0a71ebacfe5987d.png"),
 		HeroURL:     assets.Hero("5e98be1eed79374e1edd72f4b1d838b4.png"),
-		Package: packaging.Best(&linux.AppImage{
-			AppID:     "vita3k",
-			Launcher:  "$EMULATORS/Vita3K/Vita3K.AppImage",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/Vita3K/Vita3K",
-				cli.ArchVariant(
-					"Vita3K-x86_64.AppImage", // amd64
-					"Vita3K-x86_64.AppImage", // arm64 (WIP)
-				),
-			),
-		}, &macos.Application{
-			AppID:     "vita3k",
-			Launcher:  "$EMULATORS/Vita3K/Vita3K.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/Vita3K/Vita3K",
-				cli.ArchVariant(
-					"macos-latest.dmg", // amd64
-					"macos-latest.dmg", // arm64 (WIP)
-				),
-			),
-		}, &windows.Executable{
-			AppID:       "Vita3K",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Vita3K/Vita3K.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/Vita3K/Vita3K",
-				cli.ArchVariant(
-					"windows-latest.zip", // amd64
-					"windows-latest.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Vita3K(),
 	}
 }
 
@@ -994,33 +402,7 @@ func Xemu() *packaging.Program {
 		CoverURL:    assets.Cover("b6cd95d53810282d6a734fbb073e9479.png"),
 		BannerURL:   assets.Banner("5b74752b25bd07933b10b2098970f990.png"),
 		HeroURL:     assets.Hero("aa0994c4263018600494efceae69087a.png"),
-		Package: packaging.Best(&linux.Flatpak{
-			AppID:     "app.xemu.xemu",
-			Namespace: "system",
-			Overrides: []string{"--filesystem=host"},
-			Arguments: packaging.NoArguments(),
-		}, &macos.Application{
-			AppID:     "xemu",
-			Launcher:  "$EMULATORS/Xemu/xemu.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/xemu-project/xemu",
-				"xemu-macos-universal-release.zip", // amd64 + arm64
-			),
-		}, &windows.Executable{
-			AppID:       "Xemu",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Xemu/xemu.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/xemu-project/xemu",
-				cli.ArchVariant(
-					"xemu-win-x86_64-release.zip",  // amd64
-					"xemu-win-aarch64-release.zip", // arm64
-				),
-			),
-		}),
+		Package:     packages.Xemu(),
 	}
 }
 
@@ -1040,38 +422,6 @@ func Xenia() *packaging.Program {
 		CoverURL:    assets.Cover("e43e55468f8cfee48d517b2c49cecd08.png"),
 		BannerURL:   assets.Banner("1962bcb00dc1bf1b5bcb334257ff3701.png"),
 		HeroURL:     assets.Hero("2958ef004a18f50b380a87d1cfe5366d.png"),
-		Package: packaging.Best(&linux.AppImage{
-			AppID:     "xenia",
-			Launcher:  "$EMULATORS/Xenia/xenia_edge.AppImage",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/has207/xenia-edge",
-				cli.ArchVariant(
-					"xenia_edge_linux.AppImage", // amd64
-					"xenia_edge_linux.AppImage", // arm64 (WIP)
-				),
-			),
-		}, &macos.Application{
-			AppID:     "xenia",
-			Launcher:  "$EMULATORS/Xenia/Xenia-edge.app",
-			Arguments: packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/has207/xenia-edge",
-				"xenia_edge_macos.dmg", // amd64 + arm64
-			),
-		}, &windows.Executable{
-			AppID:       "Xenia",
-			Installer:   "",
-			Uninstaller: "",
-			Launcher:    "$EMULATORS/Xenia/xenia_edge.exe",
-			Arguments:   packaging.NoArguments(),
-			Source: github.Release(
-				"https://github.com/has207/xenia-edge",
-				cli.ArchVariant(
-					"xenia_edge_windows.zip", // amd64
-					"xenia_edge_windows.zip", // arm64 (WIP)
-				),
-			),
-		}),
+		Package:     packages.Xenia(),
 	}
 }
