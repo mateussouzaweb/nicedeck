@@ -27,7 +27,7 @@ Use the table below to guide you on where you should put your ROMs based on thei
 | Sony PlayStation 2        | PCSX2                   | ``$ROMS/PS2``     |
 | Sony PlayStation 3        | RPCS3                   | ``$ROMS/PS3``     |
 | Sony PlayStation 4        | ShadPS4                 | ``$ROMS/PS4``     |
-| Sony PlayStation 5        | KytyPS5                 | ``$ROMS/PS5``     |
+| Sony PlayStation 5        | KytyPS5 / SharpEmu      | ``$ROMS/PS5``     |
 | Sony PlayStation Portable | PPSSPP                  | ``$ROMS/PSP``     |
 | Sony PlayStation Vita     | Vita3K                  | ``$ROMS/PSVITA``  |
 

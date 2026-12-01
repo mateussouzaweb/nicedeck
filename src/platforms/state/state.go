@@ -335,6 +335,19 @@ func GetStates(options *Options) ([]*State, error) {
 		},
 	})
 
+	// SharpEmu
+	// Save folder is expected to be inside the emulator folder
+	states = append(states, &State{
+		Platform:    "PS5",
+		Emulator:    "SharpEmu",
+		Type:        "folder",
+		Destination: "$STATE/SharpEmu/user/savedata",
+		Source: &Source{
+			Linux:   []string{"$EMULATORS/SharpEmu/user/savedata"},
+			Windows: []string{"$EMULATORS/SharpEmu/user/savedata"},
+		},
+	})
+
 	// PPSSPP
 	states = append(states, &State{
 		Platform:    "PSP",

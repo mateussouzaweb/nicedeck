@@ -48,6 +48,7 @@ func GetPrograms() ([]*packaging.Program, error) {
 	programs = append(programs, RPCS3())
 	programs = append(programs, Ryujinx())
 	programs = append(programs, ShadPS4())
+	programs = append(programs, SharpEmu())
 	programs = append(programs, Steam())
 	programs = append(programs, SteamLink())
 	programs = append(programs, UbisoftConnect())

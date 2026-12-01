@@ -128,6 +128,7 @@ Console Emulators:
 - Sony PlayStation 3 - [RPCS3](https://rpcs3.net)
 - Sony PlayStation 4 - [ShadPS4](https://shadps4.net)
 - Sony PlayStation 5 - [KytyPS5](https://kytyps5.github.io)
+- Sony PlayStation 5 - [SharpEmu](https://sharpemu.app)
 - Sony PlayStation Portable - [PPSSPP](https://www.ppsspp.org)
 - Sony PlayStation Vita - [Vita3K](https://vita3k.org)
 

@@ -879,6 +879,50 @@ func ShadPS4() *packaging.Program {
 	}
 }
 
+// Installer for SharpEmu
+func SharpEmu() *packaging.Program {
+	return &packaging.Program{
+		ID:          "sharpemu",
+		Name:        "SharpEmu",
+		Description: "Emulator for Sony PlayStation 5",
+		Category:    "Emulators",
+		Tags:        []string{"Emulator"},
+		Flags:       []string{},
+		Folders:     []string{"$EMULATORS", "$STATE/SharpEmu", "$ROMS/PS5", "$BIOS/PS5"},
+		Website:     "https://github.com/sharpemu/sharpemu",
+		IconURL:     assets.Icon("039f73d434cf5cd911efe7cd04d21a2a.png"),
+		LogoURL:     assets.Logo("16e03bb544fc3606c0fad3998dfeacdb.png"),
+		CoverURL:    assets.Cover("e45268f2bd441ee525be549328fe3f8b.png"),
+		BannerURL:   assets.Banner("ce67fcbb8867654ee86829dab81eff4f.png"),
+		HeroURL:     assets.Hero("56a99a5e5416a9298d43e699d4b6c538.png"),
+		Package: packaging.Best(&linux.Binary{
+			AppID:     "sharpemu",
+			Launcher:  "$APPLICATIONS/SharpEmu/SharpEmu",
+			Arguments: packaging.NoArguments(),
+			Source: github.Release(
+				"https://github.com/sharpemu/sharpemu",
+				cli.ArchVariant(
+					"sharpemu-*-linux-x64.tar.gz", // amd64
+					"sharpemu-*-linux-x64.tar.gz", // arm64 (WIP)
+				),
+			),
+		}, &windows.Executable{
+			AppID:       "SharpEmu",
+			Installer:   "",
+			Uninstaller: "",
+			Launcher:    "$APPLICATIONS/SharpEmu/SharpEmu.exe",
+			Arguments:   packaging.NoArguments(),
+			Source: github.Release(
+				"https://github.com/sharpemu/sharpemu",
+				cli.ArchVariant(
+					"sharpemu-*-win-x64.zip", // amd64
+					"sharpemu-*-win-x64.zip", // arm64 (WIP)
+				),
+			),
+		}),
+	}
+}
+
 // Installer for Vita3K
 func Vita3K() *packaging.Program {
 	return &packaging.Program{
