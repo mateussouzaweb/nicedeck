@@ -351,7 +351,7 @@ func SharpEmu() *packaging.Program {
 	return &packaging.Program{
 		ID:          "sharpemu",
 		Name:        "SharpEmu",
-		Description: "Emulator for Sony PlayStation 5",
+		Description: "Emulator for Sony PlayStation 5 and Sony PlayStation 4",
 		Category:    "Emulators",
 		Tags:        []string{"Emulator"},
 		Flags:       []string{},

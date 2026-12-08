@@ -127,6 +127,7 @@ Console Emulators:
 - Sony PlayStation 2 - [PCSX2](https://pcsx2.net)
 - Sony PlayStation 3 - [RPCS3](https://rpcs3.net)
 - Sony PlayStation 4 - [ShadPS4](https://shadps4.net)
+- Sony PlayStation 4 - [SharpEmu](https://sharpemu.app)
 - Sony PlayStation 5 - [KytyPS5](https://kytyps5.github.io)
 - Sony PlayStation 5 - [SharpEmu](https://sharpemu.app)
 - Sony PlayStation Portable - [PPSSPP](https://www.ppsspp.org)

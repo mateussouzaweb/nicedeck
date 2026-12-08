@@ -235,6 +235,14 @@ func GetPlatforms() ([]*Platform, error) {
 			Executable:    "",
 			Extensions:    ".ps4 .zar",
 			LaunchOptions: "-d -g ${ROM}",
+		}, {
+			Name:          "SharpEmu",
+			Program:       "sharpemu",
+			Available:     false,
+			Installed:     false,
+			Executable:    "",
+			Extensions:    ".ps4 .zar",
+			LaunchOptions: "${ROM}",
 		}},
 	})
 
