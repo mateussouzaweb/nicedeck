@@ -241,7 +241,7 @@ func GetPlatforms() ([]*Platform, error) {
 			Available:     false,
 			Installed:     false,
 			Executable:    "",
-			Extensions:    ".ps4 .zar",
+			Extensions:    ".ps4 .zar .pkg .exfat",
 			LaunchOptions: "${ROM}",
 		}},
 	})
@@ -267,7 +267,7 @@ func GetPlatforms() ([]*Platform, error) {
 			Available:     false,
 			Installed:     false,
 			Executable:    "",
-			Extensions:    ".ps5 .zar",
+			Extensions:    ".ps5 .zar .pkg .exfat",
 			LaunchOptions: "${ROM}",
 		}},
 	})
