@@ -331,6 +331,14 @@ func GetPlatforms() ([]*Platform, error) {
 			Executable:    "",
 			Extensions:    ".nca .nro .nso .nsp .xci",
 			LaunchOptions: "--fullscreen ${ROM}",
+		}, {
+			Name:          "Lichii",
+			Program:       "lichii",
+			Available:     false,
+			Installed:     false,
+			Executable:    "",
+			Extensions:    ".nca .nro .nso .nsp .xci",
+			LaunchOptions: "-f -g ${ROM}",
 		}},
 	})
 

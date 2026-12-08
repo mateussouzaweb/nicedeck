@@ -18,7 +18,7 @@ Use the table below to guide you on where you should put your ROMs based on thei
 | Nintendo DS               | MelonDS                 | ``$ROMS/DS``      |
 | Nintendo Game Boy Advance | mGBA                    | ``$ROMS/GBA``     |
 | Nintendo GameCube         | Dolphin                 | ``$ROMS/GC``      |
-| Nintendo Switch           | Eden / Ryujinx          | ``$ROMS/NS1``     |
+| Nintendo Switch           | Eden / Ryujinx / Lichii | ``$ROMS/NS1``     |
 | Nintendo Switch 2         | Lichii                  | ``$ROMS/NS2``     |
 | Nintendo Wii              | Dolphin                 | ``$ROMS/WII``     |
 | Nintendo Wii U            | Cemu                    | ``$ROMS/WIIU``    |
@@ -37,6 +37,7 @@ If you want to enforce a specific emulator for a subset of ROMs, you should crea
 
 - ``$ROMS/NS1/Eden`` - Games that should always use the Eden emulator
 - ``$ROMS/NS1/Ryujinx`` - Games that should always use the Ryujinx emulator
+- ``$ROMS/NS1/Lichii`` - Games that should always use the Lichii emulator
 - ``$ROMS/NS1`` - Games that should use the default emulator for that platform
 
 Another important aspect of ROM organization is the exclude patterns. Please keep in mind that the parser will ignore any content where the path follows these patterns:

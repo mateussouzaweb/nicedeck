@@ -171,7 +171,7 @@ func Lichii() *packaging.Program {
 	return &packaging.Program{
 		ID:          "lichii",
 		Name:        "Lichii",
-		Description: "Emulator for Nintendo Switch 2",
+		Description: "Emulator for Nintendo Switch 2 and Nintendo Switch",
 		Category:    "Emulators",
 		Tags:        []string{"Emulator"},
 		Flags:       []string{},
