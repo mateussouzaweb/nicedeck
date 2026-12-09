@@ -386,6 +386,26 @@ func Vita3K() *packaging.Program {
 	}
 }
 
+// Installer for XBased
+func XBased() *packaging.Program {
+	return &packaging.Program{
+		ID:          "xbased",
+		Name:        "XBased",
+		Description: "Emulator for Microsoft Xbox",
+		Category:    "Emulators",
+		Tags:        []string{"Emulator"},
+		Flags:       []string{},
+		Folders:     []string{"$EMULATORS", "$STATE/XBased", "$ROMS/XBOX", "$BIOS/XBOX"},
+		Website:     "https://xbased-emu.com",
+		IconURL:     assets.Icon("0f2c717c60f5a899ce1f436dc2058331.png"),
+		LogoURL:     assets.Logo("c72ae719c89048075d53b0734bc05f6a.png"),
+		CoverURL:    assets.Cover("5d9bc11e311765440babe0554960d9ed.png"),
+		BannerURL:   assets.Banner("12af85e0b1fbbb4e290698d31fd612ac.png"),
+		HeroURL:     assets.Hero("aae0f60bbef8a6470562c6ceac6936cb.png"),
+		Package:     packages.XBased(),
+	}
+}
+
 // Installer for Xemu
 func Xemu() *packaging.Program {
 	return &packaging.Program{

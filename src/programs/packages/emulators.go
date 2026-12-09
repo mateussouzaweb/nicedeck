@@ -692,6 +692,35 @@ func Vita3K() packaging.Package {
 	})
 }
 
+// Package for XBased
+func XBased() packaging.Package {
+	return packaging.Best(&linux.AppImage{
+		AppID:     "xbased",
+		Launcher:  "$EMULATORS/XBased/xbased.AppImage",
+		Arguments: packaging.NoArguments(),
+		Source: github.Release(
+			"https://github.com/crazyriddler/xbased",
+			cli.ArchVariant(
+				"xbased-*-x86_64.AppImage", // amd64
+				"xbased-*-x86_64.AppImage", // arm64 (WIP)
+			),
+		),
+	}, &windows.Executable{
+		AppID:       "XBased",
+		Installer:   "",
+		Uninstaller: "",
+		Launcher:    "$EMULATORS/XBased/xbased.exe",
+		Arguments:   packaging.NoArguments(),
+		Source: github.Release(
+			"https://github.com/crazyriddler/xbased",
+			cli.ArchVariant(
+				"xbased-*-windows-x64.zip", // amd64
+				"xbased-*-windows-x64.zip", // arm64 (WIP)
+			),
+		),
+	})
+}
+
 // Package for Xemu
 func Xemu() packaging.Package {
 	return packaging.Best(&linux.Flatpak{

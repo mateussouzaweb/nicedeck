@@ -512,6 +512,37 @@ func GetStates(options *Options) ([]*State, error) {
 		},
 	})
 
+	// XBased
+	// Emulator contains hdd (with eeprom.bin), states and playtime file.
+	states = append(states, &State{
+		Platform:    "XBOX",
+		Emulator:    "XBased",
+		Type:        "folder",
+		Destination: "$STATE/XBased/hdd",
+		Source: &Source{
+			Linux:   []string{"$SHARE/xbased/hdd"},
+			Windows: []string{"$EMULATORS/XBased/hdd"},
+		},
+	}, &State{
+		Platform:    "XBOX",
+		Emulator:    "XBased",
+		Type:        "folder",
+		Destination: "$STATE/XBased/states",
+		Source: &Source{
+			Linux:   []string{"$SHARE/xbased/states"},
+			Windows: []string{"$EMULATORS/XBased/states"},
+		},
+	}, &State{
+		Platform:    "XBOX",
+		Emulator:    "XBased",
+		Type:        "file",
+		Destination: "$STATE/XBased/playtime.txt",
+		Source: &Source{
+			Linux:   []string{"$SHARE/xbased/playtime.txt"},
+			Windows: []string{"$EMULATORS/XBased/playtime.txt"},
+		},
+	})
+
 	// Xemu requires two files to transfer states
 	// The HD file is expected to be in the $BIOS/XBOX/xbox_hdd.qcow2 location by default
 	// However, we also put it here in case of the user put this file in xemu/ folder

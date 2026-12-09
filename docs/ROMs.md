@@ -10,7 +10,7 @@ Use the table below to guide you on where you should put your ROMs based on thei
 
 | Console                   | Emulator                | ROMs Folder       |
 |---------------------------|-------------------------|-------------------|
-| Microsoft Xbox            | Xemu                    | ``$ROMS/XBOX``    |
+| Microsoft Xbox            | XBased / Xemu           | ``$ROMS/XBOX``    |
 | Microsoft Xbox 360        | Xenia                   | ``$ROMS/X360``    |
 | Microsoft Xbox One        | --                      | ``$ROMS/XONE``    |
 | Nintendo 3DS              | Azahar                  | ``$ROMS/3DS``     |

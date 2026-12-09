@@ -404,6 +404,14 @@ func GetPlatforms() ([]*Platform, error) {
 		Available: false,
 		Installed: false,
 		Emulators: []*Emulator{{
+			Name:          "XBased",
+			Program:       "xbased",
+			Available:     false,
+			Installed:     false,
+			Executable:    "",
+			Extensions:    ".iso .chd",
+			LaunchOptions: "${ROM} fullscreen=1",
+		}, {
 			Name:          "Xemu",
 			Program:       "xemu",
 			Available:     false,

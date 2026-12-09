@@ -54,6 +54,7 @@ func GetPrograms() ([]*packaging.Program, error) {
 	programs = append(programs, UbisoftConnect())
 	programs = append(programs, Vita3K())
 	programs = append(programs, XboxCloudGaming())
+	programs = append(programs, XBased())
 	programs = append(programs, Xemu())
 	programs = append(programs, Xenia())
 

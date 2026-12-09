@@ -109,6 +109,7 @@ The availability of software depends on the operating system that you are using.
 
 Console Emulators:
 
+- Microsoft Xbox - [XBased](https://xbased-emu.com)
 - Microsoft Xbox - [Xemu](https://xemu.app)
 - Microsoft Xbox 360 - [Xenia](https://xenia.jp)
 - Nintendo 3DS - [Azahar](https://azahar-emu.org)
