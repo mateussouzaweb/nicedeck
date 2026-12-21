@@ -701,9 +701,17 @@ func XBased() packaging.Package {
 		Source: github.Release(
 			"https://github.com/crazyriddler/xbased",
 			cli.ArchVariant(
-				"xbased-*-x86_64.AppImage", // amd64
-				"xbased-*-x86_64.AppImage", // arm64 (WIP)
+				"xbased-*-x86_64.AppImage",  // amd64
+				"xbased-*-aarch64.AppImage", // arm64
 			),
+		),
+	}, &macos.Application{
+		AppID:     "xbased",
+		Launcher:  "$EMULATORS/Xbased/xbased.app",
+		Arguments: packaging.NoArguments(),
+		Source: github.Release(
+			"https://github.com/crazyriddler/xbased",
+			"xbased-*-macos-arm64.zip", // arm64
 		),
 	}, &windows.Executable{
 		AppID:       "XBased",
