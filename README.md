@@ -96,8 +96,8 @@ Steam Library:
 
 Controller Layout:
 
-- NiceDeck includes a custom ``Controller Template`` in Steam for general usage, but mainly targeted for emulators. The template is called ``[NICEDECK] - Gamepad``.
-- You should set the best controller layout for each application before running it (for browser-based software like ``Google Chrome``, use the ``Web Browser`` template, for example).
+- NiceDeck includes a custom ``Controller Template`` in Steam for general usage, but mainly targeted for emulators. The template is called ``[NICEDECK] - Gamepad``. When possible, new shortcuts managed with NiceDeck will default to this template.
+- To personalize and use the best controller template for each application, you should set the controller layout before running it (for example, browser-based softwares like ``Google Chrome`` can use the ``Web Browser`` template).
 - Open the ``Steam Library``, select the program that you desire and click on ``Controller Icon`` to reveal the customization menu. From the menu, select the template and save changes.
 - Please note that this controller layout is available only on Steam Deck devices.
 
