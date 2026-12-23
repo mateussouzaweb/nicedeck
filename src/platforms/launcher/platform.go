@@ -58,6 +58,14 @@ func GetPlatforms() ([]*Platform, error) {
 		platforms = append(platforms, gog)
 	}
 
+	// Rockstar Games
+	rockstar, err := RockstarPlatform()
+	if err != nil {
+		return platforms, err
+	} else {
+		platforms = append(platforms, rockstar)
+	}
+
 	// Steam Games
 	steam, err := SteamPlatform()
 	if err != nil {

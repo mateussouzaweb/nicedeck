@@ -8,15 +8,16 @@ On Linux, NiceDeck uses the Proton layer to run additional game launchers, makin
 
 The table below shows which launchers are supported on each operating system:
 
-| Launchers     | Windows | Linux | macOS        |
-|---------------|---------|-------|--------------|
-| Amazon Games  | Yes     | Yes   | Untested     |
-| Battle.net    | Yes     | Yes   | Untested     |
-| EA Games      | Yes     | Yes   | Untested     |
-| Epic Games    | Yes     | Yes   | Untested     |
-| GOG           | Yes     | Yes   | Untested     |
-| Steam         | Yes     | Yes   | Untested     |
-| Ubisoft Games | Yes     | Yes   | Untested     |
+| Launchers      | Windows | Linux | macOS        |
+|----------------|---------|-------|--------------|
+| Amazon Games   | Yes     | Yes   | Untested     |
+| Battle.net     | Yes     | Yes   | Untested     |
+| EA Games       | Yes     | Yes   | Untested     |
+| Epic Games     | Yes     | Yes   | Untested     |
+| GOG            | Yes     | Yes   | Untested     |
+| Rockstar Games | Yes     | Yes   | Untested     |
+| Steam          | Yes     | Yes   | Untested     |
+| Ubisoft Games  | Yes     | Yes   | Untested     |
 
 Please note that detected games from Steam are not added or updated on the Steam Library - use it only when launching games outside Steam.
 
