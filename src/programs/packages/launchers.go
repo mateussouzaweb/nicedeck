@@ -89,25 +89,31 @@ func EAApp() packaging.Package {
 
 // Package for Epic Games
 func EpicGames() packaging.Package {
-	return packaging.Best(&proton.Proton{
-		AppID:       "epic-games",
-		Installer:   "$DOWNLOADS/EpicGamesLauncherInstaller.msi",
-		Uninstaller: "$DOWNLOADS/EpicGamesLauncherInstaller.msi",
-		Launcher:    "$PROGRAMS/Epic Games/Launcher/Portal/Binaries/Win64/EpicGamesLauncher.exe",
-		Arguments: &packaging.Arguments{
-			Install:  []string{"-opengl"},
-			Remove:   []string{"-opengl"},
-			Shortcut: []string{"-opengl"},
-		},
-		Source: website.Link("https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi"),
-	}, &macos.Homebrew{
+	location := "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download"
+	return packaging.Best(&linux.AppImage{
 		AppID:     "epic-games",
-		Launcher:  "/Applications/Epic Games Launcher.app",
+		Launcher:  "$APPLICATIONS/Epic Games/EpicGames.AppImage",
 		Arguments: packaging.NoArguments(),
-	}, &windows.WinGet{
-		AppID:     "EpicGames.EpicGamesLauncher",
-		Launcher:  "$PROGRAMS/Epic Games/Launcher/Portal/Binaries/Win64/EpicGamesLauncher.exe",
+		Source:    website.Link(fmt.Sprintf("%s/%s", location, "EpicGamesLauncher-x86_64.AppImage")),
+	}, &proton.Proton{
+		AppID:       "epic-games",
+		Installer:   "$DOWNLOADS/EpicGamesLauncherSetup-x86_64.exe",
+		Uninstaller: "$APPDATA/Local/Epic Games/Launcher/EpicGamesLauncherSetup.exe",
+		Launcher:    "$APPDATA/Local/Epic Games/Launcher/EpicGamesLauncher.exe",
+		Arguments:   packaging.NoArguments(),
+		Source:      website.Link(fmt.Sprintf("%s/%s", location, "EpicGamesLauncherSetup-x86_64.exe")),
+	}, &macos.Application{
+		AppID:     "epic-games",
+		Launcher:  "$APPLICATIONS/EpicGames/EpicGames.app",
 		Arguments: packaging.NoArguments(),
+		Source:    website.Link(fmt.Sprintf("%s/%s", location, "EpicGamesLauncher-arm64.dmg")),
+	}, &windows.Executable{
+		AppID:       "EpicGames.EpicGamesLauncher",
+		Installer:   "$DOWNLOADS/EpicGamesLauncherSetup-x86_64.exe",
+		Uninstaller: "$APPDATA/Local/Epic Games/Launcher/EpicGamesLauncherSetup.exe",
+		Launcher:    "$APPDATA/Local/Epic Games/Launcher/EpicGamesLauncher.exe",
+		Arguments:   packaging.NoArguments(),
+		Source:      website.Link(fmt.Sprintf("%s/%s", location, "EpicGamesLauncherSetup-x86_64.exe")),
 	})
 }
 

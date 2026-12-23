@@ -1,7 +1,10 @@
 package launcher
 
 import (
+	"bufio"
+	"encoding/json"
 	"fmt"
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -12,17 +15,43 @@ import (
 	"github.com/mateussouzaweb/nicedeck/src/programs"
 )
 
-// Epic manifest struct
-// Each game contains the manifest JSON file on game directory
+// Epic catalog cache struct
+// Used to retrieve the title for the game via lookup
 // Declares only relevant fields to reduce struct
-// File: $FOLDER/$KEY.item
-type EpicManifest struct {
-	AppName          string `json:"AppName"`
-	CatalogNamespace string `json:"CatalogNamespace"`
-	CatalogItemId    string `json:"CatalogItemId"`
-	DisplayName      string `json:"DisplayName"`
-	InstallLocation  string `json:"InstallLocation"`
-	LaunchExecutable string `json:"LaunchExecutable"`
+type EpicCatalogCache struct {
+	Items map[string]struct {
+		Item struct {
+			ID        string `json:"id"`
+			Namespace string `json:"namespace"`
+			Title     string `json:"title"`
+		} `json:"item"`
+	} `json:"items"`
+}
+
+// Epic installation struct
+// Extracted from installations.jsonl lines
+type EpicInstallation struct {
+	InstallationID   string `json:"installationId"`
+	Complete         bool   `json:"complete"`
+	Dir              string `json:"dir"`
+	Namespace        string `json:"namespace"`
+	ItemID           string `json:"itemId"`
+	ArtifactID       string `json:"artifactId"`
+	LaunchExecutable string `json:"launchExecutable"`
+	LaunchCommand    string `json:"launchCommand"`
+	WrittenAt        string `json:"writtenAt"`
+}
+
+// Custom Epic game data struct
+// Contains merged information from EpicInstallation and EpicCatalogCache
+type EpicGameData struct {
+	Namespace        string `json:"namespace"`
+	AppId            string `json:"appId"`
+	ItemId           string `json:"itemId"`
+	DisplayName      string `json:"displayName"`
+	InstallLocation  string `json:"installLocation"`
+	LaunchExecutable string `json:"launchExecutable"`
+	LaunchCommand    string `json:"launchCommand"`
 }
 
 // Epic Games platform definition
@@ -32,12 +61,6 @@ func EpicPlatform() (*Platform, error) {
 	launcher := "Epic Games Launcher"
 	programID := "epic-games"
 	tags := []string{"Epic Games"}
-
-	// On Linux, runs with Proton
-	useProton := cli.IsLinux()
-	if useProton {
-		tags = append(tags, "Proton")
-	}
 
 	// Get the program details
 	program, err := programs.GetProgramByID(programID)
@@ -51,23 +74,69 @@ func EpicPlatform() (*Platform, error) {
 		return &Platform{}, err
 	}
 
-	// ReadManifest file content and return as struct
-	readManifest := func(path string) (*EpicManifest, error) {
+	// On Linux, may run with Proton
+	useProton := program.Package.Runtime() == "proton"
+	if useProton {
+		tags = append(tags, "Proton")
+	}
 
-		manifest := &EpicManifest{}
-		err := fs.ReadJSON(path, manifest)
+	// readCatalogCache file content and return as struct
+	readCatalogCache := func(path string) (*EpicCatalogCache, error) {
+
+		data := &EpicCatalogCache{}
+		err := fs.ReadJSON(path, data)
 		if err != nil {
-			return manifest, err
+			return data, err
 		}
 
-		return manifest, nil
+		return data, nil
+	}
+
+	// readInstallations file content and return as struct
+	readInstallations := func(path string) ([]*EpicInstallation, error) {
+
+		results := make([]*EpicInstallation, 0)
+		file, err := os.Open(path)
+		if err != nil {
+			return results, err
+		}
+
+		defer file.Close()
+
+		scanner := bufio.NewScanner(file)
+		scanner.Buffer(make([]byte, 64*1024), 1024*1024)
+
+		for lineNumber := 1; scanner.Scan(); lineNumber++ {
+			line := strings.TrimSpace(scanner.Text())
+			if line == "" {
+				continue
+			}
+
+			installation := &EpicInstallation{}
+			if err := json.Unmarshal([]byte(line), installation); err != nil {
+				return nil, fmt.Errorf("decode installations.jsonl line %d: %w", lineNumber, err)
+			}
+
+			// The first JSONL line is a header, not an installation record
+			if installation.InstallationID == "" {
+				continue
+			}
+
+			results = append(results, installation)
+		}
+
+		if err := scanner.Err(); err != nil {
+			return nil, fmt.Errorf("read installations.jsonl: %w", err)
+		}
+
+		return results, nil
 	}
 
 	// Scan function to retrieve installed games from launcher
 	scan := func(options *Options) ([]*Game, error) {
 
 		results := []*Game{}
-		manifestsPath := ""
+		libraryPath := ""
 
 		// Skip if program not available
 		if !available {
@@ -83,73 +152,129 @@ func EpicPlatform() (*Platform, error) {
 		// Proton runtime requires special handling for manifests path
 		if useProton {
 			protonPackage := program.Package.(*proton.Proton)
-			manifestsPath = protonPackage.RealPath("$PROGRAMDATA/Epic/EpicGamesLauncher/Data/Manifests")
+			libraryPath = protonPackage.RealPath("$APPDATA/Local/com.epicgames.eglv2")
+		} else if cli.IsLinux() {
+			libraryPath = fs.ExpandPath("$HOME/.local/share/com.epicgames.eglv2")
 		} else if cli.IsMacOS() {
-			manifestsPath = fs.ExpandPath("$HOME/Library/Application Support/Epic/EpicGamesLauncher/Data/Manifests")
+			libraryPath = fs.ExpandPath("$HOME/Library/Application Support/com.epicgames.eglv2")
 		} else if cli.IsWindows() {
-			manifestsPath = fs.ExpandPath("$PROGRAMDATA/Epic/EpicGamesLauncher/Data/Manifests")
+			libraryPath = fs.ExpandPath("$APPDATA/Local/com.epicgames.eglv2")
 		} else {
 			return results, nil
 		}
 
-		// Check if the manifests directory exists
-		exist, err := fs.DirectoryExist(manifestsPath)
+		// Determine relevant files to read. Need to read both files
+		installationsPath := filepath.Join(libraryPath, "installations.jsonl")
+		catalogCachePath := filepath.Join(libraryPath, "cache", "prod", "catalog-cache.json")
+
+		// Check if the catalog cache file exists
+		catalogCacheExist, err := fs.FileExist(catalogCachePath)
 		if err != nil {
 			return results, err
-		} else if !exist {
+		} else if !catalogCacheExist {
 			return results, nil
 		}
 
-		// Manifest files have the extension ".item", so we only process those files
-		entries, err := filepath.Glob(filepath.Join(manifestsPath, "*.item"))
+		// Read the catalog cache
+		catalogCache, err := readCatalogCache(catalogCachePath)
 		if err != nil {
-			return results, err
-		} else if len(entries) == 0 {
 			return results, err
 		}
 
-		// Iterate through the entries and process each one
-		for _, entry := range entries {
+		// Check if the installations path file exists
+		installationsExist, err := fs.FileExist(installationsPath)
+		if err != nil {
+			return results, err
+		} else if !installationsExist {
+			return results, nil
+		}
 
-			// Read manifest content
-			manifest, err := readManifest(entry)
-			if err != nil {
-				return results, err
-			}
+		// Read the installations entries
+		installations, err := readInstallations(installationsPath)
+		if err != nil {
+			return results, err
+		}
 
-			// Skip when no info detected
-			if manifest.AppName == "" || manifest.LaunchExecutable == "" {
+		// Keep the newest completed record for each installation.
+		latest := make(map[string]*EpicInstallation)
+		for _, installation := range installations {
+			if !installation.Complete ||
+				installation.InstallationID == "" ||
+				installation.ItemID == "" {
 				continue
 			}
 
+			current, exists := latest[installation.InstallationID]
+			if !exists || installation.WrittenAt > current.WrittenAt {
+				latest[installation.InstallationID] = installation
+			}
+		}
+
+		// Iterate though installation entries
+		for _, installation := range latest {
+
+			launchExecutable := strings.TrimSpace(installation.LaunchExecutable)
+			installLocation := strings.TrimSpace(installation.Dir)
+
+			// Proton must map the install location
+			if useProton {
+				protonPackage := program.Package.(*proton.Proton)
+				installLocation = protonPackage.RealPath(installLocation)
+			}
+
+			// Skip when no info is detected
+			if installLocation == "" ||
+				installation.Namespace == "" ||
+				installation.ItemID == "" ||
+				installation.ArtifactID == "" ||
+				launchExecutable == "" {
+				continue
+			}
+
+			// Skip when game directory is not detected
+			exist, err := fs.DirectoryExist(installLocation)
+			if err != nil {
+				return results, err
+			} else if !exist {
+				return results, nil
+			}
+
+			// Fill entry information
+			displayName := catalogCache.Items[installation.ItemID].Item.Title
+			entry := &EpicGameData{
+				Namespace:        installation.Namespace,
+				AppId:            installation.ArtifactID,
+				ItemId:           installation.ItemID,
+				DisplayName:      displayName,
+				InstallLocation:  installLocation,
+				LaunchExecutable: launchExecutable,
+				LaunchCommand:    installation.LaunchCommand,
+			}
+
 			// Determine executable and launch options
-			launchOptions := ""
-			startDirectory := manifest.InstallLocation
-			executable := strings.TrimSpace(fmt.Sprintf(
+			executable := program.Package.Executable()
+			startDirectory := filepath.Dir(executable)
+			launchOptions := strings.TrimSpace(fmt.Sprintf(
 				"com.epicgames.launcher://apps/%s:%s:%s?action=launch&silent=true",
-				manifest.CatalogNamespace,
-				manifest.CatalogItemId,
-				manifest.AppName,
+				entry.Namespace,
+				entry.ItemId,
+				entry.AppId,
 			))
 
-			// Proton must use the wrapper as executable
-			if useProton {
-				launchOptions = executable
-				executable = program.Package.Executable()
-				startDirectory = filepath.Dir(executable)
-			}
+			arguments := program.Package.Args()
+			arguments = append(arguments, launchOptions)
 
 			// Add game to resulting list
 			game := &Game{
-				Reference:      fmt.Sprintf("%s:%s", programID, manifest.AppName),
-				Name:           manifest.DisplayName,
+				Reference:      fmt.Sprintf("%s:%s", programID, entry.AppId),
+				Name:           entry.DisplayName,
 				Description:    fmt.Sprintf("Installed via %s", launcher),
 				Platform:       name,
 				Launcher:       launcher,
 				Program:        programID,
 				StartDirectory: cli.Quote(startDirectory),
 				Executable:     cli.Quote(executable),
-				LaunchOptions:  launchOptions,
+				LaunchOptions:  strings.Join(arguments, " "),
 				Tags:           tags,
 			}
 
